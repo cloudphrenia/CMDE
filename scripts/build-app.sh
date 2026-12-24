@@ -38,7 +38,7 @@ cp "$BIN_DIR/CMDE" "$BUNDLE_DIR/Contents/MacOS/CMDE"
 cp "$BIN_DIR/cmde-cli" "$BUNDLE_DIR/Contents/MacOS/cmde-cli"
 
 echo "==> Generating AppIcon.icns..."
-swift "$ROOT_DIR/scripts/generate-icon.swift" "$BUNDLE_DIR/Contents/Resources/AppIcon.icns"
+swift "$ROOT_DIR/scripts/generate-icon.swift" "$ROOT_DIR/Resources/AppIcon.png" "$BUNDLE_DIR/Contents/Resources/AppIcon.icns"
 
 cat > "$BUNDLE_DIR/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
