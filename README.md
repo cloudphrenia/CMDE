@@ -1,18 +1,18 @@
 # Classic Mac Disc Extractor (CMDE)
 
-A native, Universal (`arm64` + `x86_64`) macOS application written in **100% pure Swift** (**zero (0)** third-party dependencies) for browsing and extracting files from Classic Mac HFS (Mac OS Standard) **and** Hybrid ISO 9660 + HFS CD-ROMs and disc images.
+A native, Universal (Apple Silicon + Intel) macOS application written in **100% pure Swift**  with **zero (0)** third-party dependencies, for browsing and extracting files from Classic Mac HFS (Mac OS Standard) **and** Hybrid ISO 9660 + HFS CD-ROMs and disc images.
 
 Runs on **macOS 12 Monterey** and newer.
 
-*Human Planned; AI Executed*
+### *Human Planned; AI Executed*
 
-I am working on my AI portfolio and wanted to try a few static recomps. I have several Mac educational games from the PowerPC era that I couldn't access on my Macs. After trying established methods, I put my thinking cap on, and worked in Antigravity until this app was built. I have personally tested this on a 2012 MacBook Pro (i7 w/GT650), a 2013 Mac Pro D700, a 2020 MacBook Air M1, and a M4 Mac mini. 
+I am working on my AI portfolio and wanted to try a few static recomps. I have several Mac educational games from the PowerPC era that I couldn't access on my Macs. After trying established methods, I worked in Antigravity until this app was built. I have personally tested this on a 2012 MacBook Pro (i7 w/GT650), a 2013 Mac Pro D700, a 2020 MacBook Air M1, and a M4 Mac mini. 
 
 ## Features
 
-- **Pure-Swift HFS Filesystem Engine**:
+- **Pure-Swift HFS Filesystem Engine**
 
-- **Faithful Classic Mac Extraction**:
+- **Faithful Classic Mac Extraction**
 
 - **Physical Optical Drive Support**:
   - Live CD/DVD detection.
@@ -22,12 +22,18 @@ I am working on my AI portfolio and wanted to try a few static recomps. I have s
 - **Companion CLI (`cmde-cli`)**:
   - Scriptable `drives`, `inspect`, `list`, `extract`, and `image` commands.
 
+## Screenshots
+<img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 27 39 PM" src="https://github.com/user-attachments/assets/984ca802-7387-411c-b60d-160235d47b6c" />
+<img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 27 52 PM" src="https://github.com/user-attachments/assets/f9aeef6d-6930-4453-8ac2-029905b1bd02" />
+<img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 28 02 PM" src="https://github.com/user-attachments/assets/dbe2ad57-4dac-4a3b-8c80-2289056d9479" />
+<img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 28 12 PM" src="https://github.com/user-attachments/assets/a8092efd-aca7-4d08-b3bf-44948eb6f7e3" />
+<img width="1413" height="988" alt="Screenshot 2026-12-24 at 6 28 43 PM" src="https://github.com/user-attachments/assets/4c463384-f57e-414f-99ad-2a2600694ae6" />
 
-### Opening Prebuilt GitHub Releases on macOS
+## Opening Prebuilt GitHub Releases on macOS
 
 Prebuilt releases from GitHub are ad-hoc signed rather than notarized with a paid Apple Developer ID. If macOS Gatekeeper warns when opening a downloaded `CMDE.app`, allow it under **System Settings → Privacy & Security**.
 
-### CLI Usage
+## CLI Usage
 
 ```bash
 build/CMDE.app/Contents/MacOS/cmde-cli inspect /path/to/disc.iso
