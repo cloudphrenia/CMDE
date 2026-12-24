@@ -1,0 +1,75 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    name: Test & Build Universal 2 CMDE.app
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift & Xcode versions
+        run: |
+          sw_vers
+          swift --version
+          xcodebuild -version
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build Universal 2 CMDE.app bundle
+        run: |
+          chmod +x scripts/build-app.sh scripts/generate-icon.swift
+          ./scripts/build-app.sh
+
+      - name: Verify Universal 2 architectures, minOS 12.0, and signature
+        run: |
+          codesign --verify --deep --strict build/CMDE.app
+          ARCHS="$(lipo -info build/CMDE.app/Contents/MacOS/CMDE)"
+          echo "$ARCHS"
+          echo "$ARCHS" | grep -q "x86_64"
+          echo "$ARCHS" | grep -q "arm64"
+          otool -l build/CMDE.app/Contents/MacOS/CMDE | grep -q "minos 12.0"
+
+      - name: Package Universal 2 ZIP & SHA-256 checksum
+        id: package
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dev}"
+          SAFE_VERSION="$(echo "$VERSION" | tr '/' '-')"
+          ZIP_NAME="CMDE-${SAFE_VERSION}-universal.zip"
+          ditto -c -k --sequesterRsrc --keepParent build/CMDE.app "$ZIP_NAME"
+          shasum -a 256 "$ZIP_NAME" > "${ZIP_NAME}.sha256"
+          cat "${ZIP_NAME}.sha256"
+          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+          echo "sha_name=${ZIP_NAME}.sha256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CMDE-universal
+          path: |
+            ${{ steps.package.outputs.zip_name }}
+            ${{ steps.package.outputs.sha_name }}
+
+      - name: Publish GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "${{ steps.package.outputs.zip_name }}" \
+            "${{ steps.package.outputs.sha_name }}" \
+            --title "Classic Mac Disc Extractor ${GITHUB_REF_NAME}" \
+            --generate-notes

@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Swift / Xcode build artifacts
+.build/
+.swiftpm/
+build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserdata
+
+# Disc images & release archives (do not commit copyrighted media or build zips)
+*.iso
+*.cdr
+*.toast
+*.dsk
+*.hfv
+*.hfs
+*.img
+*.bin
+*.dmg
+*.zip
