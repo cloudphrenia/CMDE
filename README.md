@@ -27,7 +27,7 @@ I am working on my AI portfolio and wanted to try a few static recomps. I have s
 <img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 27 52 PM" src="https://github.com/user-attachments/assets/f9aeef6d-6930-4453-8ac2-029905b1bd02" />
 <img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 28 02 PM" src="https://github.com/user-attachments/assets/dbe2ad57-4dac-4a3b-8c80-2289056d9479" />
 <img width="1802" height="962" alt="Screenshot 2026-12-24 at 6 28 12 PM" src="https://github.com/user-attachments/assets/a8092efd-aca7-4d08-b3bf-44948eb6f7e3" />
-<img width="1413" height="988" alt="Screenshot 2026-12-24 at 6 28 43 PM" src="https://github.com/user-attachments/assets/4c463384-f57e-414f-99ad-2a2600694ae6" />
+<img width="1413" height="988" alt="Screenshot 2026-12-26 at 12 45 45 AM" src="https://github.com/user-attachments/assets/717cb1db-8289-4a90-93a5-3ac1c369ed51" />
 
 ## Opening Prebuilt GitHub Releases on macOS
 
