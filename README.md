@@ -1,12 +1,12 @@
 # Classic Mac Disc Extractor (CMDE)
 
-A native, Universal (Apple Silicon + Intel) macOS application written in **100% pure Swift**  with **zero (0)** third-party dependencies, for browsing and extracting files from Classic Mac HFS (Mac OS Standard) **and** Hybrid ISO 9660 + HFS CD-ROMs and disc images.
-
-Runs on **macOS 12 Monterey** and newer.
-
 ### *Human Planned; AI Executed*
 
-I am working on my AI portfolio and wanted to try a few static recomps. I have several Mac educational games from the PowerPC era that I couldn't access on my Macs. After trying established methods, I worked in Antigravity until this app was built. I have personally tested this on a 2012 MacBook Pro (i7 w/GT650), a 2013 Mac Pro D700, a 2020 MacBook Air M1, and a M4 Mac mini. 
+I am working on my AI portfolio and wanted to try a few static recomps. I have several Mac educational games from the PowerPC era that I couldn't access on my Macs. After trying established methods, I worked in Antigravity until this app was built. 
+
+A native, Universal (`Apple Silicon` + `Intel`) macOS application written in **100% pure Swift**  with **zero (0)** third-party dependencies, for browsing and extracting files from Classic Mac HFS (Mac OS Standard) **and** Hybrid ISO 9660 + HFS CD-ROMs and disc images.
+
+Runs on **macOS 12 Monterey** and newer. I have personally tested this on a 2012 MacBook Pro (i7 w/GT650), a 2013 Mac Pro D700, a 2020 MacBook Air M1, and a M4 Mac mini. 
 
 ## Features
 
